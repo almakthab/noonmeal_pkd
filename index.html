@@ -89,7 +89,7 @@
     th, td { padding: 8px 5px; border-bottom: 1px solid #eee; text-align: center; }
     th { background: var(--primary); color: white; font-weight: 600; }
     tr:nth-child(even) { background: #f9fbfb; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
     .nav-bar {
       display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px;
     }
@@ -128,7 +128,7 @@
 
 <header>
   <h1>🍛 Noonmeal Management System</h1>
-  <p>ദൈനംദിന ഹാജർ & ഉച്ചഭക്ഷണ കണക്കുകൾ</p>
+  <p>Daily Attendance - GHSS PANDIKKAD</p>
 </header>
 
 <div class="container">
@@ -319,7 +319,6 @@
 </div>
 
 <script>
-  // നിങ്ങളുടെ Google Apps Script Web App URL താഴെ പേസ്റ്റ് ചെയ്യുക
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwTCeB0HSTqBOH-7jsxL-tms9NSQkss6mugukNyEZlY_U86jfg58vrO_5qn_1UkOuOr/exec";
 
   let loginMode = 'Guest';
@@ -327,10 +326,6 @@
   let appData = null;
 
   async function callApi(action, payload = {}) {
-    if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) {
-      alert("ദയവായി index.html ഫയലിൽ നിങ്ങളുടെ Apps Script Web App URL ചേർക്കുക.");
-      throw new Error("Missing SCRIPT_URL");
-    }
     const response = await fetch(SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -432,7 +427,6 @@
     document.getElementById('sumGirls').innerText = appData.todaySummary.girls;
     document.getElementById('sumTotal').innerText = appData.todaySummary.total;
 
-    // Populate Admin Date Selector
     const adminDateSel = document.getElementById('adminDateSelect');
     const prevAdminDate = adminDateSel.value;
     adminDateSel.innerHTML = '';
@@ -449,7 +443,6 @@
     }
     onAdminDateChange();
 
-    // Class Strength Table
     let csHtml = '';
     let totB = 0, totG = 0, totAll = 0;
     appData.classStrength.forEach(r => {
@@ -459,7 +452,6 @@
     csHtml += `<tr style="background:#cde8e1; font-weight:700;"><td>Total</td><td>${totB}</td><td>${totG}</td><td>${totAll}</td></tr>`;
     document.getElementById('classStrengthBody').innerHTML = csHtml;
 
-    // Final Attendance Date Dropdown
     const dateSel = document.getElementById('finalDateSelect');
     const prevSelected = dateSel.value;
     dateSel.innerHTML = '';
@@ -825,3 +817,7 @@
 
 </body>
 </html>
+
+
+Gemini is AI and can make mistakes.
+Analyzing
